@@ -1,0 +1,437 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#a53f2b"><title>安可 Encore｜下一場，去見你</title><style>
+:root{--paper:#f7f5ee;--ink:#26302a;--red:#a53f2b;--line:#d3d7cb}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 "DM Sans",system-ui,sans-serif}button,input,select{font:inherit}button{cursor:pointer}a{color:var(--red);text-underline-offset:4px}header{border-bottom:1px solid var(--line)}.top{max-width:1180px;margin:auto;padding:20px 28px;display:flex;justify-content:space-between;gap:18px;align-items:center}.brand{font:bold 28px Georgia}.brand span{color:var(--red)}nav{display:flex;gap:20px}nav button{border:0;background:none;padding:8px 0;color:#60695e}nav button[aria-selected=true]{border-bottom:2px solid var(--red);color:var(--red)}main{max-width:1180px;margin:auto;padding:0 28px 50px}.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:end;padding:45px 0 30px}.eyebrow{font-size:13px;letter-spacing:.12em;color:var(--red);font-weight:bold}h1{font:500 clamp(40px,6vw,70px)/1.17 Georgia,serif;letter-spacing:-2px;margin:12px 0 20px}h2{font-size:24px;margin:0}h3{font-size:23px;margin:8px 0}p{margin:10px 0 18px}small,.muted{color:#60695e}.intro{border-left:2px solid var(--red);padding-left:22px}.filters{background:#e9ece2;padding:22px;display:grid;grid-template-columns:1fr .85fr 1fr 1fr 1fr;gap:14px}label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}input,select{width:100%;min-width:0;border:1px solid #b5bcae;background:#fffef9;color:var(--ink);padding:10px;border-radius:0}input[type=checkbox]{width:auto;accent-color:var(--red)}button.primary{background:var(--red);color:white;border:1px solid var(--red);padding:10px 18px}button.secondary{background:transparent;border:1px solid #8b9787;padding:10px 16px;color:var(--ink)}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin:25px 0 15px;flex-wrap:wrap}.toolbar select{width:auto}.notice{font-size:13px;color:#60695e;padding:12px 0;border-bottom:1px solid var(--line)}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:27px}.card{border-top:3px solid var(--ink);padding:20px 0;min-width:0;overflow-wrap:anywhere}.city{display:flex;justify-content:space-between;color:var(--red);font-size:14px;font-weight:bold}.total{font-size:32px;font-weight:650;letter-spacing:-1px;margin-top:16px}.costs{border-top:1px solid var(--line);padding:12px 0;margin:12px 0}.costs div{display:flex;justify-content:space-between}.within{color:#316449}.over{color:var(--red)}.actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.empty{grid-column:1/-1;padding:40px 0;color:#60695e}.plan{border-top:1px solid var(--ink);padding:24px 0;margin:20px 0;overflow-wrap:anywhere}.plan-head{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.checks{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}.checks label{flex-direction:row;align-items:start;font-weight:400}.hidden{display:none!important}dialog{border:1px solid var(--line);background:var(--paper);padding:25px;max-width:600px;width:calc(100% - 30px);max-height:90vh}dialog::backdrop{background:#18251baa}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:20px 0}.full{grid-column:1/-1}.close{float:right;border:0;background:none;font-size:24px}.how{max-width:760px;padding:35px 0}.how li{margin:16px 0}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;padding:12px 24px;width:max-content;max-width:90vw;z-index:5}footer{border-top:1px solid var(--line);padding-top:18px;margin-top:40px;font-size:13px;color:#60695e}:focus-visible{outline:3px solid #397a87;outline-offset:3px}@media(max-width:800px){.cards{grid-template-columns:1fr 1fr}.filters{grid-template-columns:1fr 1fr}.hero{grid-template-columns:1fr;gap:12px;padding-top:28px}}@media(max-width:520px){main{padding:0 18px 35px}.top{padding:14px 18px;flex-direction:column;align-items:start;gap:4px}nav{gap:14px}.cards{grid-template-columns:1fr;gap:10px}.filters{padding:15px}.filters label:first-child{grid-column:1/-1}.checks,.form-grid{grid-template-columns:1fr}.full{grid-column:auto}h1{letter-spacing:-1px}}
+nav{flex-wrap:wrap}.catalog-fact{margin:12px 0}.catalog-fact span{display:block}#catalogResults .actions{margin-top:16px}#flightDialog{max-width:900px}#flightResults .plan{margin-top:12px}.flight-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}.flight-leg{padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}@media(max-width:600px){.flight-grid{grid-template-columns:1fr 1fr}}[hidden]{display:none!important}#airportOptions button{margin:5px 8px 5px 0}.watch-row{border-top:1px solid var(--line);padding:20px 0}.watch-row label{margin:10px 0}</style></head><body>
+<header><div class="top"><div class="brand">安可 <span>Encore.</span></div><nav aria-label="主選單"><button data-tab="catalog" aria-selected="true">真實場次</button><button data-tab="explore" aria-selected="false">旅費規劃</button><button data-tab="saved" aria-selected="false">我的計畫 <span id="count">0</span></button><button data-tab="tracking" aria-selected="false">追蹤與通知</button><button data-tab="guide" aria-selected="false">使用說明</button></nav></div></header>
+<main><section id="catalog">
+<div class="hero"><div><div class="eyebrow">演出日期，由近到遠</div><h1>找到想見的<br>那個名字。</h1><p class="muted">搜尋已查證的韓國、日本藝人演出。</p></div><div class="intro"><p>目前為部分官方公告的人工收錄。<br>查證日期為 2026-12-11，資料尚未自動更新。</p><small>未收錄的藝人會顯示查詢入口。票況需到售票頁確認，藝人類別與舉辦國家可分別篩選。</small></div></div>
+<form id="catalogFilters" class="filters">
+<label>藝人或演出名稱<input name="keyword" placeholder="例：藝聲、YESUNG、美波" maxlength="100"></label>
+<label>藝人所屬地區<select name="category"><option value="">已收錄類別</option value="KR">韓國藝人</option><option value="JP">日本藝人</option><option value="MIX">聯合演出／分類待確認</option></select></label>
+<label>舉辦國家<select name="country"><option value="">已收錄國家</option value="JP">日本</option><option value="KR">韓國</option><option value="TW">台灣</option></select></label>
+<label>藝人／活動類型<select name="kind"><option value="">全部類型</option><option value="boy">男團</option><option value="girl">女團</option><option value="band">樂團</option><option value="solo">個人歌手</option><option value="actor">演員見面會</option><option value="unknown">待分類／聯合演出</option></select></label><label>演出起日<input name="start" type="date"></label><label>演出迄日<input name="end" type="date"></label>
+<div class="full actions"><button type="submit" class="primary">搜尋已收錄場次</button><button id="resetCatalog" type="button" class="secondary">清除條件</button><label style="flex-direction:row"><input name="bookmarked" type="checkbox">只看收藏</label></div>
+</form>
+<p id="catalogSummary" role="status" class="notice"></p><div id="catalogResults" class="cards"></div>
+<div class="how"><h2>繼續查詢售票平台</h2><p>這些連結會開啟平台公告或站內限定網頁搜尋。搜尋結果需自行確認日期與購票條件。</p><div id="sourceLinks" class="actions"></div></div>
+</section><section id="explore" class="hidden"><div class="hero"><div><div class="eyebrow">讓預算，跟得上你的喜歡</div><h1>下一場，<br>去見你。</h1><p class="muted">找一場時間剛好、預算也剛好的演出。</p></div><div class="intro"><p>選藝人、日期與預算，<br>把海外追星的每筆花費先算清楚。</p><small>目前為體驗版。內建場次與金額皆為虛構示範，也可以新增自己的真實計畫。</small></div></div>
+<form id="filters" class="filters"><label>想看的藝人<input name="artist" placeholder="搜尋已加入的計畫／示範藝人"></label><label>出發機場<select name="origin"><option value="TPE">桃園 TPE</option><option value="KHH">高雄 KHH</option></select></label><label>最早出發<input name="from" type="date"></label><label>最晚返回<input name="to" type="date"></label><label>總預算（台幣）<input name="budget" type="number" min="0" max="10000000" value="20000" required></label></form>
+<div class="toolbar"><h2>手動計畫與示範旅費</h2><button id="add" class="secondary">＋ 自訂追星計畫</button></div><div class="toolbar"><label style="flex-direction:row;align-items:center"><input id="onlyBudget" type="checkbox">只看預算內</label><label>排序<select id="sort"><option value="price">總花費由低到高</option><option value="date">演出日期由近到遠</option></select></label></div><div class="notice" id="resultCount" aria-live="polite"></div><div id="results" class="cards"></div></section>
+<section id="saved" class="hidden"><div class="hero"><div><div class="eyebrow">MY ENCORE</div><h1>把期待，<br>排進日曆。</h1></div><div class="intro">收藏場次、整理購票準備，<br>拿到票後，繼續完成你的旅程。</div></div><div id="plans"></div></section>
+<section id="tracking" class="hidden how"><div class="eyebrow">免費體驗</div><h1>關注每一次<br>出發的機會。</h1><p>目前全部功能免費。未來規劃依同時啟用的釋票場次與機票降價項目數設計方案，價格及級距待公布。</p>
+<p id="watchSummary" role="status"></p><p class="notice">目前可保存通知需求，遠端推播與背景監控尚未連線。保存後的項目會顯示待啟用。</p>
+<div class="actions"><button id="testNotification" class="primary">測試系統通知</button><button id="backupTracking" class="secondary">匯出通知需求</button><button id="restoreTracking" class="secondary">匯入通知需求</button><input type="file" id="trackingFile" accept=".json,application/json" hidden></div>
+<p id="notificationStatus" role="status"></p>
+<p class="muted">通知測試會向系統請求允許通知，並立即顯示測試訊息。iPhone／iPad 可能需要先加入主畫面再開啟。</p>
+<div id="watchList"></div></section><section id="guide" class="hidden how"><h1>三步，開始追星。</h1><p>「真實場次」目前收錄 23 場公開公告，查證日為 2026-12-11，尚未自動更新或涵蓋全部藝人。可用部分中文別名、原文與英文名稱搜尋。日期篩選針對演出日期，預設從今天起；旅費規劃頁則篩選完整旅行期間。場次收藏保存在此瀏覽器，目前 JSON 備份僅包含旅費計畫。</p><ol><li>設定預算與可旅行的日期。日期篩選會檢查整段去回行程。</li><li>比較演出票券、來回機票、住宿與其他費用，收藏喜歡的場次。</li><li>在「我的計畫」更新購票狀態、勾選準備清單，並匯出演出日期到行事曆。</li></ol><h2>加入自己的場次</h2><p>點「自訂追星計畫」，填入你查到的場次與費用，貼上官方售票連結。出發機場沿用探索頁選擇。所有費用皆以台幣計算，住宿填整段旅程總額。</p><h2>資料與通知</h2><p>內建藝人名稱、場次與金額皆為虛構示範。自訂費用為手動估算。機票按鈕會開啟 KAYAK 搜尋，實際票價、行李與退改條件請到平台確認。</p><p>此版提供收藏與準備清單，尚未連接即時釋票、背景監測、遠端推播或會員登入。免費版不設付款流程，可在追蹤頁保存通知需求及測試系統通知。</p><h2>演出鄰近機票</h2><p>點場次旁的「鄰近日期機票」，自動依演出日查價。預設在演出前後各 1～3 天自動比較，也能自行指定去回日期，日期組合只保留演出前出發與演出後返程。可切換手動日期及「含托運行李」，此篩選僅保留每一航段均確認含托運的票價。航班需在演出前一天以前抵達。成功結果自動保存於此瀏覽器，最多保留 20 組查詢。資料可能使用最近 10 分鐘的報價。此功能在開啟時查價，尚未提供背景定時監測。需部署後端並設定 Amadeus 帳號，測試模式會明確標示。機票資料不涵蓋所有航空公司，也不保證最低價。機票收錄尚未包含於旅費 JSON 備份。</p><h2>保存你的計畫</h2><p>資料保存在目前瀏覽器。清除網站資料會移除計畫，可在「我的計畫」下載 JSON 備份，換裝置後匯入還原。</p></section>
+<footer>安可 Encore · 追星，也照顧自己的預算。<br>體驗版 · 示範與手動資料 · 收藏保存在此裝置</footer></main>
+<dialog id="editor"><button class="close" type="button" aria-label="關閉">×</button><h2>自訂追星計畫</h2><p class="muted">把查到的場次與費用放在一起。</p><form id="custom"><div class="form-grid"><label>藝人<input name="artist" required maxlength="70"></label><label>演出城市<input name="city" required maxlength="50"></label><label>演出日期<input name="date" type="date" required></label><label>目的地機場代碼<input name="airport" pattern="[A-Za-z]{3}" maxlength="3" placeholder="例如 ICN" required></label><label>去程日期<input name="depart" type="date" required></label><label>回程日期<input name="back" type="date" required></label><label>票券預算 NT$<input name="ticket" type="number" min="0" max="10000000" required></label><label>來回機票 NT$<input name="flight" type="number" min="0" max="10000000" required></label><label>住宿總額 NT$<input name="hotel" type="number" min="0" max="10000000" required></label><label>交通與其他 NT$<input name="other" type="number" min="0" max="10000000" required></label><label class="full">官方售票頁（選填，HTTPS）<input name="url" type="url" placeholder="https://…"></label></div><p id="formError" role="alert"></p><button class="primary" type="submit">儲存並加入計畫</button></form></dialog><dialog id="flightDialog"><button id="closeFlights" class="close" aria-label="關閉機票搜尋">×</button><h2 id="flightTitle">演唱會鄰近機票</h2><p id="flightEvent" class="muted"></p>
+<form id="flightForm"><div class="flight-grid">
+<label>出發機場<input name="origin" value="TPE" pattern="[A-Za-z]{3}" maxlength="3" required aria-describedby="airportHint"><button type="button" class="secondary" data-airport="origin">選擇全球機場</button></label>
+<label>目的地機場<input name="destination" value="ICN" pattern="[A-Za-z]{3}" maxlength="3" required aria-describedby="airportHint"><button type="button" class="secondary" data-airport="destination">選擇全球機場</button></label>
+<label>演唱會日期<input name="eventDate" type="date" required readonly></label>
+<label>日期模式<select name="mode"><option value="auto">自動推薦前後 1～3 天</option><option value="manual">自行指定日期</option></select></label>
+<label id="manualDepart" hidden>去程日期<input name="depart" type="date"></label>
+<label id="manualBack" hidden>回程出發日期<input name="back" type="date"></label>
+<label style="flex-direction:row"><input name="includeCheckedBags" type="checkbox">含托運行李</label>
+</div><p id="airportHint" class="muted">可選常用機場、搜尋英文城市名稱，或輸入全球三碼機場代碼。直飛與轉機一起比較，依來回總價排序。</p><div class="actions"><button class="primary" type="submit">查價並收錄</button><button class="secondary" type="button" id="watchFlight">保存降價通知需求</button></div></form>
+<p class="notice">1 位成人、經濟艙、來回台幣總價。自動模式比較 9 組日期，保留演出前一天以前抵達、演出後返程的航班。機場為預設建議，可手動調整；地面交通時間需另外確認。</p>
+<p id="flightStatus" role="status"></p><div id="flightResults"></div></dialog><dialog id="airportDialog"><button type="button" id="closeAirports" class="close" aria-label="關閉機場選擇">×</button><h2>選擇機場</h2><form id="airportSearch"><label>機場代碼或英文城市名稱<input name="keyword" maxlength="40" placeholder="例如 LHR、London、Singapore"></label><button class="primary" type="submit">搜尋全球機場</button></form><p id="airportStatus" role="status"></p><div id="airportOptions"></div></dialog><div id="toast" class="toast hidden" role="status"></div>
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+const key='encore-starter-v2';
+const money=n=>'NT$ '+Math.round(n).toLocaleString('zh-TW');
+const checklist=['確認官方購票資格與帳號','確認付款方式與取票規則','確認護照、入境與交通安排','確認機票與住宿退改條件'];
+const total=p=>p.ticket+p.flight+p.hotel+p.other;
+function el(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n}
+function validUrl(value){try{const u=new URL(value);return u.protocol==='https:'&&!u.username&&!u.password?u.href:''}catch{return ''}}
+function validDate(value){return typeof value==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(value)&&!Number.isNaN(Date.parse(value))&&new Date(value).toISOString().slice(0,10)===value}
+function validPlan(p){return p&&typeof p.id==='string'&&/^[\w-]{1,100}$/.test(p.id)&&typeof p.artist==='string'&&p.artist.trim().length>0&&p.artist.length<=70&&typeof p.city==='string'&&p.city.trim().length>0&&p.city.length<=50&&/^[A-Z]{3}$/.test(p.airport)&&/^[A-Z]{3}$/.test(p.origin)&&['date','depart','back'].every(k=>validDate(p[k]))&&p.depart<=p.date&&p.date<=p.back&&['ticket','flight','hotel','other'].every(k=>Number.isFinite(p[k])&&p[k]>=0&&p[k]<=10000000)&&typeof p.url==='string'&&(!p.url||!!validUrl(p.url))&&Array.isArray(p.checks)&&p.checks.length===4&&p.checks.every(v=>typeof v==='boolean')&&['waiting','bought','done'].includes(p.stage)&&typeof p.demo==='boolean'}
+let plans=[];
+try{const data=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(data))plans=data.filter(validPlan)}catch{}
+let toastTimer;
+function toast(text){$('#toast').textContent=text;$('#toast').classList.remove('hidden');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.add('hidden'),4500)}
+function persist(){try{localStorage.setItem(key,JSON.stringify(plans))}catch{toast('此瀏覽器無法保存，請下載備份保留資料。')}$('#count').textContent=plans.length}
+const demos=[
+{id:'demo-seoul',artist:'AURORA',city:'首爾',airport:'ICN',date:'2027-04-17',depart:'2027-04-16',back:'2027-04-18',ticket:4200,flight:6800,hotel:3600,other:1800},
+{id:'demo-tokyo',artist:'AURORA',city:'東京',airport:'NRT',date:'2027-05-08',depart:'2027-05-07',back:'2027-05-09',ticket:3900,flight:8200,hotel:4600,other:2200},
+{id:'demo-bangkok',artist:'AURORA',city:'曼谷',airport:'BKK',date:'2027-06-12',depart:'2027-06-11',back:'2027-06-13',ticket:4500,flight:5900,hotel:2400,other:1600},
+{id:'demo-osaka',artist:'LUNE',city:'大阪',airport:'KIX',date:'2027-04-24',depart:'2027-04-23',back:'2027-04-25',ticket:3800,flight:7200,hotel:3900,other:2000},
+{id:'demo-seoul2',artist:'LUNE',city:'首爾',airport:'ICN',date:'2027-05-22',depart:'2027-05-21',back:'2027-05-23',ticket:4100,flight:6600,hotel:3400,other:1800},
+{id:'demo-singapore',artist:'AURORA',city:'新加坡',airport:'SIN',date:'2027-07-03',depart:'2027-07-02',back:'2027-07-04',ticket:5800,flight:9200,hotel:6200,other:2600}
+].map(p=>({...p,demo:true,url:'',checks:[false,false,false,false],stage:'waiting'}));
+function settings(){return Object.fromEntries(new FormData($('#filters')))}
+function anchor(text,url){const a=el('a',text);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a}
+function flightUrl(p){return 'https://www.kayak.com/flights/'+p.origin+'-'+p.airport+'/'+p.depart+'/'+p.back+'?sort=price_a'}
+function button(text,fn,cls='secondary'){const b=el('button',text,cls);b.type='button';b.onclick=fn;return b}
+function switchTab(tab){for(const id of ['catalog','explore','saved','tracking','guide'])$('#'+id).classList.toggle('hidden',id!==tab);document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===tab)));if(tab==='saved')renderPlans();if(tab==='tracking')renderTracking();window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+function costs(p){const box=el('div',undefined,'costs');for(const [label,key] of [['演出票券','ticket'],['來回機票','flight'],['住宿總額','hotel'],['交通與其他','other']]){const row=el('div');row.append(el('span',label),el('span',money(p[key])));box.append(row)}return box}
+function renderResults(){const s=settings(),budget=Number(s.budget),list=$('#results');list.replaceChildren();
+if(!$('#filters').checkValidity()||(s.from&&s.to&&s.from>s.to)){$('#resultCount').textContent='請確認預算為非負數，且最早出發不晚於最晚返回。';return}
+const candidates=[...demos.map(p=>({...p,origin:s.origin,id:p.id+'-'+s.origin})),...plans.filter(p=>!p.demo&&p.origin===s.origin)];
+const matches=candidates.filter(p=>p.artist.toLowerCase().includes(s.artist.trim().toLowerCase())&&(!s.from||p.depart>=s.from)&&(!s.to||p.back<=s.to)&&(!$('#onlyBudget').checked||total(p)<=budget)).sort((a,b)=>$('#sort').value==='date'?a.date.localeCompare(b.date):total(a)-total(b));
+$('#resultCount').textContent=matches.length+' 個符合場次 · 示範金額供體驗，手動金額依你的輸入';
+if(!matches.length)list.append(el('p','此頁僅篩選手動計畫與示範資料。請至「真實場次」查看已收錄演出，或搜尋售票平台公告。','empty'));
+for(const p of matches){const card=el('article',undefined,'card'),city=el('div',undefined,'city');city.append(el('span',p.city+' / '+p.airport),el('span',p.demo?'虛構示範':'手動計畫'));card.append(city,el('h3',p.artist),el('div',p.date+' 演出','muted'),el('small',p.origin+' 出發 · '+p.depart+' → '+p.back),el('div',money(total(p)),'total'),el('small','每人估算總額'),costs(p));const delta=budget-total(p);card.append(el('p',delta>=0?'預算內，還有 '+money(delta)+' 餘裕':'超出預算 '+money(-delta),delta>=0?'within':'over'));
+const actions=el('div',undefined,'actions'),saved=plans.some(x=>x.id===p.id);actions.append(button(saved?'查看計畫':'收藏場次',()=>{if(!plans.some(x=>x.id===p.id)){plans.push({...p,checks:[...p.checks]});persist();renderResults();toast('已收藏，可到我的計畫整理購票準備。')}else switchTab('saved')},'primary'),anchor('查機票 ↗',flightUrl(p)));card.append(actions);list.append(card)}}
+$('#filters').oninput=renderResults;$('#filters').onsubmit=e=>e.preventDefault();$('#sort').onchange=renderResults;$('#onlyBudget').onchange=renderResults;
+function download(name,body,type){const url=URL.createObjectURL(new Blob([body],{type}));const a=el('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function calendar(p){const escape=s=>s.replaceAll('\\','\\\\').replaceAll('\n','\\n').replaceAll(',','\\,').replaceAll(';','\\;');const end=new Date(p.date+'T00:00:00Z');end.setUTCDate(end.getUTCDate()+1);const compact=s=>s.replaceAll('-','');const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Encore//Planner//ZH','BEGIN:VEVENT','UID:'+p.id+'@encore.local','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}Z/,'Z'),'DTSTART;VALUE=DATE:'+compact(p.date),'DTEND;VALUE=DATE:'+compact(end.toISOString().slice(0,10)),'SUMMARY:'+escape((p.demo?'[示範] ':'')+p.artist+' · '+p.city),'DESCRIPTION:演出時間請依官方公告確認。','END:VEVENT','END:VCALENDAR'];download('encore-event.ics',lines.join('\r\n')+'\r\n','text/calendar;charset=utf-8')}
+function renderPlans(){const area=$('#plans');area.replaceChildren();const bar=el('div',undefined,'actions'),file=el('input');file.type='file';file.accept='.json,application/json';file.className='hidden';file.onchange=async()=>{const f=file.files[0];if(!f)return;try{if(f.size>1000000)throw Error();const data=JSON.parse(await f.text());if(!Array.isArray(data)||data.length>200||!data.every(validPlan)||new Set(data.map(p=>p.id)).size!==data.length)throw Error();if(!confirm('以備份中的 '+data.length+' 個計畫取代目前計畫？'))return;plans=data;persist();renderPlans();renderResults();toast('備份已還原。')}catch{toast('備份格式不符或檔案過大，請選擇安可匯出的 JSON。')}finally{file.value=''}};
+bar.append(button('下載備份',()=>download('encore-backup.json',JSON.stringify(plans,null,2),'application/json')),button('匯入備份',()=>file.click()),file);area.append(bar);
+if(!plans.length){area.append(el('p','還沒有收藏。從探索頁挑選場次，或新增自己的計畫。','empty'),button('探索場次',()=>switchTab('explore'),'primary'));return}
+for(const p of plans){const card=el('article',undefined,'plan'),head=el('div',undefined,'plan-head'),info=el('div');info.append(el('small',p.demo?'虛構示範場次':'手動新增場次'),el('h2',p.artist+' · '+p.city),el('p',p.date+' 演出 ｜ '+p.origin+' → '+p.airport+' ｜ '+money(total(p))));const label=el('label','購票進度'),select=el('select');for(const [v,t] of [['waiting','等待購票'],['bought','已買到票'],['done','旅程完成']]){const o=el('option',t);o.value=v;select.append(o)}select.value=p.stage;select.onchange=()=>{p.stage=select.value;persist();toast('購票進度已更新。')};label.append(select);head.append(info,label);card.append(head);const checks=el('div',undefined,'checks');checklist.forEach((text,i)=>{const l=el('label'),input=el('input');input.type='checkbox';input.checked=p.checks[i];input.onchange=()=>{p.checks[i]=input.checked;persist()};l.append(input,document.createTextNode(text));checks.append(l)});card.append(checks);const detail=el('details');detail.append(el('summary','查看旅費與旅行日期'),el('p',p.depart+' 出發 · '+p.back+' 返回'),costs(p));card.append(detail);
+const actions=el('div',undefined,'actions');actions.append(button('鄰近日期機票',()=>openFlights(p),'primary'),anchor('查機票 ↗',flightUrl(p)));if(validUrl(p.url))actions.append(anchor('開啟售票頁 ↗',p.url));actions.append(button('設定售票連結',()=>{const input=prompt('貼上官方 HTTPS 售票連結，留空可移除。',p.url);if(input===null)return;const value=input.trim();if(value&&!validUrl(value)){toast('請使用有效的 HTTPS 網址。');return}p.url=value;persist();renderPlans()}),button('加入行事曆',()=>calendar(p)),button('移除',()=>{if(confirm('移除 '+p.artist+' · '+p.city+' 的計畫？')){plans=plans.filter(x=>x.id!==p.id);persist();renderPlans();renderResults()}}));card.append(actions,el('p','票況需至售票頁確認。本版尚未提供自動釋票通知。','notice'));area.append(card)}}
+$('#add').onclick=()=>{$('#formError').textContent='';$('#editor').showModal()};$('.close').onclick=()=>$('#editor').close();
+$('#custom').onsubmit=e=>{e.preventDefault();const raw=Object.fromEntries(new FormData(e.target));const p={...raw,id:'custom-'+Date.now()+'-'+Math.random().toString(36).slice(2,8),artist:raw.artist.trim(),city:raw.city.trim(),airport:raw.airport.toUpperCase(),origin:settings().origin,url:raw.url.trim(),demo:false,checks:[false,false,false,false],stage:'waiting'};for(const k of ['ticket','flight','hotel','other'])p[k]=Number(p[k]);if(!validPlan(p)){$('#formError').textContent='請確認去程 ≤ 演出日期 ≤ 回程，以及完整 HTTPS 網址。';return}plans.push(p);persist();$('#editor').close();e.target.reset();renderResults();switchTab('saved');toast('自訂計畫已儲存。')};
+persist();renderResults();
+
+const catalogEvents = [{"id": "event-1", "artist": "奥華子", "date": "2026-12-12", "city": "橫濱", "venue": "関内ホール", "category": "JP", "country": "JP", "source": "eplus J-POP", "url": "https://eplus.jp/sf/live/j-pop", "aliases": "奧華子 Oku Hanako", "time": "16:00", "verified": "2026-12-11", "kind": "solo"}, {"id": "event-2", "artist": "カノエラナ", "date": "2026-12-12", "city": "京都", "venue": "someno kyoto", "category": "JP", "country": "JP", "source": "eplus J-POP", "url": "https://eplus.jp/sf/live/j-pop", "aliases": "KanoeRana", "time": "16:30", "verified": "2026-12-11", "kind": "solo"}, {"id": "event-3", "artist": "コレサワ", "date": "2026-12-12", "city": "磐城", "venue": "アリオス", "category": "JP", "country": "JP", "source": "eplus J-POP", "url": "https://eplus.jp/sf/live/j-pop", "aliases": "Koresawa", "time": "17:00", "verified": "2026-12-11", "kind": "solo"}, {"id": "event-4", "artist": "野田愛実", "date": "2026-12-12", "city": "仙台", "venue": "誰も知らない劇場", "category": "JP", "country": "JP", "source": "eplus J-POP", "url": "https://eplus.jp/sf/live/j-pop", "aliases": "野田愛實 EMI NODA", "time": "17:00", "verified": "2026-12-11", "kind": "solo"}, {"id": "event-5", "artist": "秋山黄色", "date": "2026-12-12", "city": "新潟", "venue": "NIIGATA LOTS", "category": "JP", "country": "JP", "source": "eplus J-POP", "url": "https://eplus.jp/sf/live/j-pop", "aliases": "秋山黃色 Kiro Akiyama", "time": "17:00", "verified": "2026-12-11", "kind": "solo"}, {"id": "event-6", "artist": "THE SUPER FRUIT", "date": "2026-12-12", "city": "東京", "venue": "両国国技館", "category": "JP", "country": "JP", "source": "eplus J-POP", "url": "https://eplus.jp/sf/live/j-pop", "aliases": "", "time": "17:00", "verified": "2026-12-11", "kind": "boy"}, {"id": "event-7", "artist": "NONA REEVES", "date": "2026-12-12", "city": "名古屋", "venue": "CLUB UPSET", "category": "JP", "country": "JP", "source": "eplus J-POP", "url": "https://eplus.jp/sf/live/j-pop", "aliases": "", "time": "17:30", "verified": "2026-12-11", "kind": "band"}, {"id": "event-8", "artist": "カネコアヤノ", "date": "2026-12-12", "city": "京都", "venue": "国立京都国際会館", "category": "JP", "country": "JP", "source": "eplus J-POP", "url": "https://eplus.jp/sf/live/j-pop", "aliases": "Kaneko Ayano", "time": "18:30", "verified": "2026-12-11", "kind": "solo"}, {"id": "event-9", "artist": "AND2BLE", "date": "2026-12-12", "city": "橫濱", "venue": "Kアリーナ横浜", "category": "MIX", "country": "JP", "source": "eplus 韓流", "url": "https://eplus.jp/sf/live/k-pop-asian/kanagawa", "aliases": "", "time": "16:00", "verified": "2026-12-11", "kind": "unknown"}, {"id": "event-10", "artist": "FNC KINGDOM", "date": "2026-12-12", "city": "橫濱", "venue": "ぴあアリーナMM", "category": "MIX", "country": "JP", "source": "eplus 韓流", "url": "https://eplus.jp/sf/live/k-pop-asian/kanagawa", "aliases": "FNC", "time": "16:00", "verified": "2026-12-11", "kind": "unknown"}, {"id": "event-11", "artist": "FNC KINGDOM", "date": "2026-12-13", "city": "橫濱", "venue": "ぴあアリーナMM", "category": "MIX", "country": "JP", "source": "eplus 韓流", "url": "https://eplus.jp/sf/live/k-pop-asian/kanagawa", "aliases": "FNC", "time": "15:00", "verified": "2026-12-11", "kind": "unknown"}, {"id": "event-12", "artist": "AEN", "date": "2027-01-15", "city": "橫濱", "venue": "KT Zepp Yokohama", "category": "MIX", "country": "JP", "source": "eplus 韓流", "url": "https://eplus.jp/sf/live/k-pop-asian/kanagawa", "aliases": "", "time": "19:00", "verified": "2026-12-11", "kind": "unknown"}, {"id": "event-13", "artist": "AEN", "date": "2027-01-16", "city": "橫濱", "venue": "KT Zepp Yokohama", "category": "MIX", "country": "JP", "source": "eplus 韓流", "url": "https://eplus.jp/sf/live/k-pop-asian/kanagawa", "aliases": "", "time": "13:00", "verified": "2026-12-11", "kind": "unknown"}, {"id": "event-14", "artist": "AEN", "date": "2027-01-16", "city": "橫濱", "venue": "KT Zepp Yokohama", "category": "MIX", "country": "JP", "source": "eplus 韓流", "url": "https://eplus.jp/sf/live/k-pop-asian/kanagawa", "aliases": "", "time": "18:00", "verified": "2026-12-11", "kind": "unknown"}, {"id": "event-15", "artist": "イ・デフィ (AB6IX)", "date": "2027-01-23", "city": "橫濱", "venue": "横浜YTJホール", "category": "KR", "country": "JP", "source": "eplus 韓流", "url": "https://eplus.jp/sf/live/k-pop-asian/kanagawa", "aliases": "李大輝 李大辉 LEE DAE HWI 이대휘", "time": "13:30", "verified": "2026-12-11", "kind": "solo"}, {"id": "event-16", "artist": "イ・デフィ (AB6IX)", "date": "2027-01-23", "city": "橫濱", "venue": "横浜YTJホール", "category": "KR", "country": "JP", "source": "eplus 韓流", "url": "https://eplus.jp/sf/live/k-pop-asian/kanagawa", "aliases": "李大輝 李大辉 LEE DAE HWI 이대휘", "time": "17:30", "verified": "2026-12-11", "kind": "solo"}, {"id": "event-17", "artist": "SUPER JUNIOR-YESUNG", "date": "2027-02-12", "city": "橫濱", "venue": "横浜BUNTAI", "category": "KR", "country": "JP", "source": "eplus 韓流", "url": "https://eplus.jp/sf/live/k-pop-asian/kanagawa", "aliases": "藝聲 艺声 예성", "time": "18:30", "verified": "2026-12-11", "kind": "solo"}, {"id": "event-18", "artist": "SUPER JUNIOR-YESUNG", "date": "2027-02-13", "city": "橫濱", "venue": "横浜BUNTAI", "category": "KR", "country": "JP", "source": "eplus 韓流", "url": "https://eplus.jp/sf/live/k-pop-asian/kanagawa", "aliases": "藝聲 艺声 예성", "time": "17:00", "verified": "2026-12-11", "kind": "solo"}, {"id": "event-19", "artist": "Minami (美波)", "date": "2027-03-27", "city": "首爾", "venue": "YES24 LIVE HALL", "category": "JP", "country": "KR", "source": "YES24", "url": "https://ticket.yes24.com/English/Perf/61530", "aliases": "美波 みなみ", "time": "", "verified": "2026-12-11", "kind": "solo"}, {"id": "event-20", "artist": "Minami (美波)", "date": "2027-03-28", "city": "首爾", "venue": "YES24 LIVE HALL", "category": "JP", "country": "KR", "source": "YES24", "url": "https://ticket.yes24.com/English/Perf/61530", "aliases": "美波 みなみ", "time": "", "verified": "2026-12-11", "kind": "solo"}, {"id": "event-21", "artist": "神聖かまってちゃん", "date": "2027-02-21", "city": "首爾", "venue": "YES24 LIVE HALL", "category": "JP", "country": "KR", "source": "YES24", "url": "https://ticket.yes24.com/English/Perf/61528", "aliases": "Shinsei Kamattechan 신세이 카맛테쨩", "time": "", "verified": "2026-12-11", "kind": "band"}, {"id": "event-22", "artist": "김용빈", "date": "2027-02-13", "city": "全州", "venue": "Sori Arts Center", "category": "KR", "country": "KR", "source": "YES24", "url": "https://ticket.yes24.com/English/Perf/61493", "aliases": "Kim Yong Bin", "time": "", "verified": "2026-12-11", "kind": "solo"}, {"id": "event-23", "artist": "김용빈", "date": "2027-02-14", "city": "全州", "venue": "Sori Arts Center", "category": "KR", "country": "KR", "source": "YES24", "url": "https://ticket.yes24.com/English/Perf/61493", "aliases": "Kim Yong Bin", "time": "", "verified": "2026-12-11", "kind": "solo"}];
+const eventBookmarkKey = 'encore-events-v1';
+let eventBookmarks = [];
+try {
+ const storedBookmarks = JSON.parse(localStorage.getItem(eventBookmarkKey) || '[]');
+ if (Array.isArray(storedBookmarks)) eventBookmarks = storedBookmarks.filter(id => typeof id === 'string');
+} catch {}
+function normalized(value) {
+ return String(value).normalize('NFKC').toLowerCase().replace(/[\s・･\-＿_]/g,'');
+}
+function catalogToday() {
+ return new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+}
+function matchingEvents(values) {
+ const keyword = normalized(values.keyword || '');
+ return catalogEvents.filter(event =>
+  normalized(event.artist + event.aliases).includes(keyword) &&
+  (!values.category || event.category === values.category) &&
+  (!values.country || event.country === values.country) &&
+  (!values.kind || (event.kind || 'unknown') === values.kind) &&
+  event.date >= (values.start || catalogToday()) &&
+  (!values.end || event.date <= values.end) &&
+  (!values.bookmarked || eventBookmarks.includes(event.id))
+ ).sort((a,b) => a.date.localeCompare(b.date) || a.time.localeCompare(b.time));
+}
+const sources = [
+ ['eplus 日本演出','https://eplus.jp/sf/live/j-pop','eplus.jp'],
+ ['eplus 韓流演出','https://eplus.jp/sf/live/k-pop-asian/kanagawa','eplus.jp'],
+ ['Lawson 韓流演出','https://l-tike.com/concert/hanryu/','l-tike.com'],
+ ['YES24 韓國演出','https://ticket.yes24.com/Pages/English/Perf/FnPerfList.aspx','ticket.yes24.com']
+];
+function renderSources(keyword) {
+ const links = $('#sourceLinks');
+ links.replaceChildren();
+ for (const [title,url,domain] of sources) {
+  const target = keyword ? 'https://www.google.com/search?q=' + encodeURIComponent('site:' + domain + ' ' + keyword + ' concert ライブ 콘서트') : url;
+  links.append(anchor(keyword ? '搜尋 '+title+' ↗' : title+' ↗',target));
+ }
+}
+function toggleEventBookmark(id) {
+ const next = eventBookmarks.includes(id) ? eventBookmarks.filter(item => item !== id) : [...eventBookmarks,id];
+ try {
+  localStorage.setItem(eventBookmarkKey,JSON.stringify(next));
+  eventBookmarks = next;
+  renderCatalog();
+ } catch { toast('此瀏覽器無法保存收藏，請確認網站儲存權限。'); }
+}
+function startEventPlan(event) {
+ $('#custom').reset();
+ const form = $('#custom').elements;
+ form.artist.value = event.artist;
+ form.city.value = event.city;
+ form.date.value = event.date;
+ form.depart.value = event.date;
+ form.back.value = event.date;
+ form.url.value = event.url;
+ $('#formError').textContent = '請填寫目的地機場、實際旅行日期與自行查得的費用。';
+ $('#editor').showModal();
+}
+function renderCatalog() {
+ const values = Object.fromEntries(new FormData($('#catalogFilters')));
+ renderSources(values.keyword.trim());
+ const container = $('#catalogResults');
+ container.replaceChildren();
+ if(values.start && values.end && values.start > values.end) {
+  $('#catalogSummary').textContent = '演出起日須早於或等於迄日。';
+  return;
+ }
+ const matches = matchingEvents(values);
+ $('#catalogSummary').textContent = '符合 '+matches.length+' 場／已收錄 '+catalogEvents.length+' 場 · 人工查證 2026-12-11 · 部分平台公告，尚未完整涵蓋（台灣、女團與演員見面會等資料待補）';
+ if(!matches.length) {
+  const empty = el('div',undefined,'empty');
+  empty.append(el('h2','目前的收錄資料沒有符合結果'),el('p','目前尚未收錄該地區或類型，或資料被日期條件排除。可使用下方平台搜尋查詢最新公告。'));
+  container.append(empty);
+ }
+ for(const event of matches) {
+  const card = el('article',undefined,'card');
+  const country = ({JP:'日本',KR:'韓國',TW:'台灣'}[event.country] || event.country);
+  card.append(el('div',country+' · '+event.city,'city'),el('h3',event.artist),el('small',({boy:'男團',girl:'女團',band:'樂團',solo:'個人歌手',actor:'演員見面會',unknown:'待分類／聯合演出'}[event.kind])));
+  const details = el('div',undefined,'catalog-fact');
+  details.append(el('span',event.date+(event.time?' '+event.time+'（當地時間）':'')),el('span',event.venue));
+  card.append(details,el('small','來源 '+event.source+' · '+event.verified+' 查證'));
+  const actions = el('div',undefined,'actions');
+  actions.append(anchor('查看來源與票況 ↗',event.url),button(eventBookmarks.includes(event.id)?'取消收藏':'收藏場次',()=>toggleEventBookmark(event.id)),button('建立旅費計畫',()=>startEventPlan(event)),button('鄰近日期機票',()=>openFlights(event),'primary'),button('保存釋票通知需求',()=>saveWatch('ticket',event)));
+  card.append(actions);
+  container.append(card);
+ }
+}
+$('#catalogFilters').oninput=renderCatalog;
+$('#catalogFilters').onsubmit=event=>{event.preventDefault();renderCatalog();};
+$('#resetCatalog').onclick=()=>{$('#catalogFilters').reset();renderCatalog();};
+renderCatalog();
+
+
+let activeFlightEvent;
+let flightController;
+let flightGeneration = 0;
+const cityAirports = { '橫濱':'HND', '東京':'NRT', '京都':'KIX', '大阪':'KIX', '磐城':'NRT', '仙台':'SDJ', '新潟':'KIJ', '名古屋':'NGO', '首爾':'ICN', '全州':'ICN' };
+const flightStorageKey = 'encore-flight-quotes-v1';
+function flightQuery() {
+ const values = Object.fromEntries(new FormData($('#flightForm')));
+ return { origin:values.origin.trim().toUpperCase(), destination:values.destination.trim().toUpperCase(), eventDate:values.eventDate,
+  before:2, after:2, flexible:1, nonStop:false, mode:values.mode,
+  depart:values.mode==='manual'?values.depart:undefined, back:values.mode==='manual'?values.back:undefined,
+  includeCheckedBags:values.includeCheckedBags==='on' };
+}
+function openFlights(event) {
+ activeFlightEvent = event;
+ $('#flightForm').reset();
+ const fields = $('#flightForm').elements;
+ fields.origin.value = event.origin || settings().origin || 'TPE';
+ const destination = event.airport || cityAirports[event.city] || (event.country==='KR'?'ICN':'NRT');
+
+ fields.destination.value=destination;
+ fields.eventDate.value=event.date;
+ fields.depart.value=shiftDay(event.date,-2);fields.back.value=shiftDay(event.date,2);
+ updateDateMode();
+ $('#flightEvent').textContent=event.artist+' · '+event.city+' · '+event.date;
+ $('#flightDialog').showModal();
+ searchFlights();
+}
+function restoreFlightQuote(query) {
+ try {
+  const stored=JSON.parse(localStorage.getItem(flightStorageKey)||'{}');
+  const entry=stored[JSON.stringify(query)];
+  if(entry && Array.isArray(entry.data?.offers) && typeof entry.data.checkedAt==='string') return entry.data;
+ } catch {}
+ return null;
+}
+function saveFlightQuote(query,data) {
+ try {
+  let stored=JSON.parse(localStorage.getItem(flightStorageKey)||'{}');
+  if(!stored || typeof stored!=='object' || Array.isArray(stored)) stored={};
+  stored[JSON.stringify(query)]={data,savedAt:Date.now()};
+  const entries=Object.entries(stored).sort((a,b)=>b[1].savedAt-a[1].savedAt).slice(0,20);
+  localStorage.setItem(flightStorageKey,JSON.stringify(Object.fromEntries(entries)));
+ } catch { toast('查價成功，但此瀏覽器無法保存機票結果。'); }
+}
+function renderFlightOffers(data,query,history=false) {
+ const area=$('#flightResults'); area.replaceChildren();
+ if(!data.offers.length) {
+  area.append(el('p','此資料來源沒有回傳符合日期與抵達條件的航班，可調整機場或日期範圍。'));
+  return;
+ }
+ const timestamp=new Date(data.checkedAt).toLocaleString('zh-TW');
+ area.append(el('p',(history?'上次收錄':'查價時間')+' '+timestamp+' · '+(data.mode==='production'?'正式資料來源':'測試資料，供串接驗證')+' · '+data.searchedPairs+' 組日期','notice'));
+ for(const offer of data.offers) {
+  const card=el('article',undefined,'plan');
+  card.append(el('h3',money(offer.amount)+'／成人來回'),el('p',offer.depart+' 去程 → '+offer.back+' 回程'));
+  for(const [title,segments] of [['去程',offer.outbound],['回程',offer.inbound]]) {
+   const leg=el('div',undefined,'flight-leg');
+   leg.append(el('strong',title+' · '+(segments.length===1?'直飛':(segments.length-1)+' 次轉機')+' · '+durationText(title==='去程'?offer.outboundDuration:offer.inboundDuration)));
+   for(const item of segments) leg.append(el('div',item.airline+' '+item.flight+' ｜ '+item.from+' '+item.departAt.replace('T',' ')+' → '+item.to+' '+item.arriveAt.replace('T',' ')+' ｜ 托運 '+(item.baggage||'資訊未提供')));
+   card.append(leg);
+  }
+  card.append(el('p','時間為各機場當地時間。行李與退改條件需依訂票平台確認，查得價格可能變動。','notice'));
+  const actions=el('div',undefined,'actions');
+  actions.append(anchor('到平台重新比價 ↗','https://www.kayak.com/flights/'+query.origin+'-'+query.destination+'/'+offer.depart+'/'+offer.back+'?sort=price_a'));
+  if(data.mode==='production') actions.append(button('帶入旅費計畫',()=>{
+   const event={...activeFlightEvent,date:query.eventDate};
+   $('#flightDialog').close();
+   startEventPlan(event);
+   const fields=$('#custom').elements;
+   fields.airport.value=query.destination;
+   fields.depart.value=offer.depart;
+   const returnArrival=offer.inbound.at(-1).arriveAt.slice(0,10);
+   fields.back.value=returnArrival;
+   fields.flight.value=Math.ceil(offer.amount);
+   const origin=$('#filters').elements.origin;
+   if(![...origin.options].some(option=>option.value===query.origin)) {
+    const option=el('option',query.origin); option.value=query.origin; origin.append(option);
+   }
+   origin.value=query.origin;
+   $('#formError').textContent='已帶入機票估價與旅行日期，請補上其餘費用。回程日期採抵達出發地的當地日期。';
+  },'primary'));
+  card.append(actions);area.append(card);
+ }
+}
+async function searchFlights() {
+ flightController?.abort();
+ const generation=++flightGeneration;
+ const query=flightQuery();
+ $('#flightResults').replaceChildren();
+ if(!$('#flightForm').reportValidity()) return;
+ const history=restoreFlightQuote(query);
+ if(history) renderFlightOffers(history,query,true);
+ if(location.protocol==='file:') {
+  $('#flightStatus').textContent='機票查價需使用已部署網站或本機伺服器。請依 ZIP 內部署說明啟動後端。';
+  return;
+ }
+ flightController=new AbortController();
+ const controller=flightController;
+ $('#flightStatus').textContent='正在比較鄰近日期的機票，完成後會自動收錄到此瀏覽器…';
+ const timer=setTimeout(()=>controller.abort(),55000);
+ try {
+  const response=await fetch('/api/flights',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(query),signal:controller.signal});
+  const type=response.headers.get('content-type')||'';
+  if(!type.includes('application/json')) throw new Error('機票後端尚未部署，請上傳完整專案中的 api 與 lib 資料夾。');
+  const data=await response.json();
+  if(!response.ok) throw new Error(data.message||'查價未完成，請稍後再試。');
+  if(generation!==flightGeneration) return;
+  renderFlightOffers(data,query);
+  saveFlightQuote(query,data);
+  $('#flightStatus').textContent=(data.mode==='test'?'目前使用測試環境，價格僅供功能驗證。':'已收錄本次查價結果。')+
+   (data.failedPairs?' '+data.failedPairs+' 組日期查詢失敗，目前顯示其餘結果。':'')+
+   (data.cached?' 使用最近 10 分鐘內的報價。':'');
+ } catch(error) {
+  if(generation!==flightGeneration) return;
+  $('#flightStatus').textContent=(error.name==='AbortError'?'查價逾時，請重新查詢。':error.message)+(history?' 下方仍為上次收錄的資料。':'');
+ } finally { clearTimeout(timer); }
+}
+$('#flightForm').oninput=()=>{updateDateMode();flightGeneration++;flightController?.abort();$('#flightResults').replaceChildren();$('#flightStatus').textContent='條件已更新，請按重新查價並收錄。';};
+$('#flightForm').onsubmit=event=>{event.preventDefault();searchFlights();};
+$('#closeFlights').onclick=()=>$('#flightDialog').close();
+$('#flightDialog').addEventListener('close',()=>{flightGeneration++;flightController?.abort();});
+
+
+function shiftDay(date,days) {
+ const value=new Date(date+'T12:00:00Z');value.setUTCDate(value.getUTCDate()+days);return value.toISOString().slice(0,10);
+}
+function durationText(duration) {
+ const match=/^PT(?:(\d+)H)?(?:(\d+)M)?$/.exec(duration||'');
+ return match ? (match[1]?match[1]+' 小時 ':'')+(match[2]?match[2]+' 分鐘':'') : '總旅程時間未提供';
+}
+function updateDateMode() {
+ const manual=$('#flightForm').elements.mode.value==='manual';
+ $('#manualDepart').hidden=!manual;$('#manualBack').hidden=!manual;
+ $('#flightForm').elements.depart.required=manual;$('#flightForm').elements.back.required=manual;
+}
+const commonAirports=[
+ ['台灣',[['TPE','桃園'],['TSA','松山'],['KHH','高雄'],['RMQ','台中']]],
+ ['日本',[['HND','東京羽田'],['NRT','東京成田'],['KIX','大阪關西'],['NGO','名古屋'],['FUK','福岡'],['CTS','札幌'],['OKA','沖繩'],['SDJ','仙台']]],
+ ['韓國',[['ICN','首爾仁川'],['GMP','首爾金浦'],['PUS','釜山'],['CJU','濟州']]]
+];
+let airportTarget='origin';
+let airportGeneration=0;
+function chooseAirport(code) {
+ $('#flightForm').elements[airportTarget].value=code;
+ $('#flightForm').dispatchEvent(new Event('input',{bubbles:true}));
+ $('#airportDialog').close();
+}
+function showCommonAirports() {
+ const container=$('#airportOptions');container.replaceChildren();
+ for(const [country,airports] of commonAirports) {
+  container.append(el('h3',country));
+  for(const [code,name] of airports) container.append(button(name+' '+code,()=>chooseAirport(code)));
+ }
+}
+document.querySelectorAll('[data-airport]').forEach(control=>control.onclick=()=>{
+ airportTarget=control.dataset.airport;airportGeneration++;
+ $('#airportSearch').reset();$('#airportStatus').textContent='台灣、日本、韓國常用機場';showCommonAirports();$('#airportDialog').showModal();
+});
+$('#closeAirports').onclick=()=>$('#airportDialog').close();
+$('#airportDialog').addEventListener('close',()=>{airportGeneration++;});
+$('#airportSearch').onsubmit=async event=>{
+ event.preventDefault();const generation=++airportGeneration;
+ const keyword=new FormData(event.target).get('keyword').trim();
+ if(keyword.length<2){$('#airportStatus').textContent='請輸入至少兩個英文字母。';return;}
+ if(location.protocol==='file:'){$('#airportStatus').textContent='全球機場查詢需啟動後端，仍可使用下方常用機場。';return;}
+ $('#airportStatus').textContent='正在搜尋機場…';
+ try {
+  const response=await fetch('/api/airports?keyword='+encodeURIComponent(keyword),{signal:AbortSignal.timeout(15000)});
+  if(!response.headers.get('content-type')?.includes('application/json'))throw new Error('機場搜尋後端尚未部署。');
+  const data=await response.json();
+  if(!response.ok)throw new Error(data.message||'機場查詢失敗。');
+  if(generation!==airportGeneration)return;
+  const options=$('#airportOptions');options.replaceChildren();
+  $('#airportStatus').textContent=data.airports.length?'選擇一個機場，帶入查價條件。':'資料來源沒有符合機場，可改用英文名稱或機場代碼。';
+  for(const airport of data.airports)options.append(button(airport.code+' · '+airport.name+' · '+airport.city+' '+airport.country,()=>chooseAirport(airport.code)));
+ }catch(error){if(generation===airportGeneration)$('#airportStatus').textContent=error.message;}
+};
+const watchKey='encore-watch-requests-v1';
+function validWatch(item) {
+ return item && ['ticket','flight'].includes(item.type) && typeof item.id==='string' && typeof item.title==='string' &&
+  item.title.length<=200 && validDate(item.date) && typeof item.query==='object' &&
+  (item.type==='ticket'||(item.query && /^[A-Z]{3}$/.test(item.query.origin) && /^[A-Z]{3}$/.test(item.query.destination)));
+}
+let watches=[];
+try{const saved=JSON.parse(localStorage.getItem(watchKey)||'[]');if(Array.isArray(saved))watches=saved.filter(validWatch);}catch{}
+function persistWatches(next) {
+ try{localStorage.setItem(watchKey,JSON.stringify(next));watches=next;return true;}
+ catch{toast('此瀏覽器無法保存通知需求。');return false;}
+}
+function saveWatch(type,event,query=null) {
+ const id=type+'|'+event.artist+'|'+event.date+'|'+(event.time||'')+'|'+event.city+'|'+(query?JSON.stringify(query):'');
+ if(watches.some(item=>item.id===id)){toast('此通知需求已保存。');return;}
+ const item={id,type,title:event.artist+' · '+event.city,date:event.date,query,status:'pending',threshold:null};
+ if(persistWatches([...watches,item]))toast('已保存通知需求，背景監控待啟用。');
+}
+$('#watchFlight').onclick=()=>{
+ if(!$('#flightForm').reportValidity())return;
+ saveWatch('flight',activeFlightEvent,flightQuery());
+};
+function renderTracking() {
+ const ticket=watches.filter(item=>item.type==='ticket').length;
+ const flights=watches.length-ticket;
+ $('#watchSummary').textContent='已啟用 0 項 · 待啟用釋票 '+ticket+' 場、降價 '+flights+' 項';
+ const area=$('#watchList');area.replaceChildren();
+ if(!watches.length){area.append(el('p','到場次或機票頁保存想追蹤的項目。'));return;}
+ for(const item of watches) {
+  const row=el('article',undefined,'watch-row');
+  row.append(el('h3',item.title),el('p',item.date+' · '+(item.type==='ticket'?'釋票通知':'機票降價通知')+' · 待啟用'));
+  if(item.type==='flight'){
+   row.append(el('p',item.query.origin+' → '+item.query.destination+' · '+(item.query.includeCheckedBags?'含托運行李':'最低票價')));
+   const label=el('label','希望通知的來回價格上限（台幣，可留空）');
+   const input=el('input');input.type='number';input.min='1';input.step='1';input.max='10000000';input.value=item.threshold||'';
+   input.onchange=()=>{
+    if(!input.reportValidity())return;
+    const next=watches.map(watch=>watch.id===item.id?{...watch,threshold:input.value?Number(input.value):null}:watch);
+    persistWatches(next);
+   };label.append(input);row.append(label);
+  }
+  row.append(button('移除需求',()=>{if(persistWatches(watches.filter(watch=>watch.id!==item.id)))renderTracking();}));
+  area.append(row);
+ }
+}
+$('#backupTracking').onclick=()=>download('encore-watch-requests.json',JSON.stringify(watches,null,2),'application/json');
+$('#restoreTracking').onclick=()=>$('#trackingFile').click();
+$('#trackingFile').onchange=async event=>{
+ const file=event.target.files[0];if(!file)return;
+ try{
+  if(file.size>1000000)throw new Error();
+  const items=JSON.parse(await file.text());
+  if(!Array.isArray(items)||items.length>500||!items.every(validWatch))throw new Error();
+  const merged=new Map(watches.map(item=>[item.id,item]));
+  for(const item of items)merged.set(item.id,{...item,status:'pending'});
+  if(persistWatches([...merged.values()])){renderTracking();toast('已合併匯入通知需求。');}
+ }catch{toast('通知需求備份格式錯誤。');}
+ finally{event.target.value='';}
+};
+$('#testNotification').onclick=async()=>{
+ const status=$('#notificationStatus');
+ if(!window.isSecureContext||!('serviceWorker' in navigator)||!('Notification' in window)){
+  status.textContent='此環境未支援系統通知，請使用 HTTPS 網站與支援的瀏覽器。';return;
+ }
+ try{
+  const permission=await Notification.requestPermission();
+  if(permission!=='granted'){status.textContent='通知未獲允許，可在瀏覽器或系統設定調整。';return;}
+  await navigator.serviceWorker.register('/sw.js');
+  const registration=await navigator.serviceWorker.ready;
+  await registration.showNotification('安可通知測試',{body:'系統通知顯示成功。你的釋票與降價需求目前仍待啟用。',tag:'encore-test'});
+  status.textContent='測試通知已送出。背景釋票與降價推播尚待連線。';
+ }catch{status.textContent='通知測試未完成，請確認 sw.js 已部署及通知權限設定。';}
+};
+if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',event=>{if(event.data?.type==='OPEN_TRACKING')switchTab('tracking');});
+if(new URLSearchParams(location.search).get('view')==='tracking')switchTab('tracking');
+
+</script></body></html>

@@ -1,26 +1,54 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-paper: #f7f5ee;
+  --color-panel: #e9ece2;
+  --color-ink: #26302a;
+  --color-muted: #60695e;
+  --color-accent: #a53f2b;
+  --color-good: #316449;
+  --color-line: #d3d7cb;
+  --color-field: #b5bcae;
+  --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --font-serif: Georgia, "Noto Serif TC", "PMingLiU", serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  body {
+    @apply bg-paper text-ink font-sans leading-relaxed;
+  }
+  a {
+    @apply text-accent underline-offset-4;
+  }
+  :focus-visible {
+    outline: 3px solid #397a87;
+    outline-offset: 3px;
+  }
+  dialog::backdrop {
+    background: #18251baa;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .btn-primary {
+    @apply cursor-pointer border border-accent bg-accent px-4 py-2.5 text-white disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-secondary {
+    @apply cursor-pointer border border-[#8b9787] bg-transparent px-4 py-2.5 text-ink disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .field-label {
+    @apply flex flex-col gap-1.5 text-sm font-semibold;
+  }
+  .field {
+    @apply w-full min-w-0 border border-field bg-[#fffef9] p-2.5 font-normal text-ink;
+  }
+  .notice {
+    @apply border-b border-line py-3 text-[13px] text-muted;
+  }
+  .eyebrow {
+    @apply text-[13px] font-bold tracking-[.12em] text-accent;
+  }
+  .display {
+    @apply my-3 font-serif text-[clamp(40px,6vw,70px)] leading-[1.17] font-medium tracking-[-1px] md:tracking-[-2px];
+  }
 }

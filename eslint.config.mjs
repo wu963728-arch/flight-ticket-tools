@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // The original single-file version, kept for reference.
+    "flight-ticket-tools-demo/**",
   ]),
 ]);
 
